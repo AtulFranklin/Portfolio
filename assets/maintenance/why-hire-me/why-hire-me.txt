@@ -30,7 +30,7 @@ title: Why hire Atul?
 heading: I've already built a trading engine
 stat: Black-Scholes
 label: option pricing in my own simulator
-text: As co-founder of INVA Capital Markets I built Trade on Paper, its F&O testbed. It prices options, tracks margin on 5x leverage, squares off positions on time and switches data sources when one fails. It's the kind of system where a small bug means a wrong P&L, so I built it to keep working when a part of it doesn't.
+text: I designed Trade on Paper, its F&O testbed. It prices options, tracks margin on 5x leverage, squares off positions on time and switches data sources when one fails. It's the kind of system where a small bug means a wrong P&L, so I built it to keep working when a part of it doesn't.
 
 ---
 

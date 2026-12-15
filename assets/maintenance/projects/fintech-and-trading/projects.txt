@@ -20,7 +20,7 @@
 title: Trade on Paper
 year: 2026
 image: trade-on-paper.jpg
-blurb: I co-founded INVA Capital Markets and built this as our strategy testbed, a full paper-trading simulator for NSE/BSE equities and F&O, so I could practise without risking money.
+blurb: I designed this as a strategy testbed, a full paper-trading simulator for NSE/BSE equities and F&O, so I could practise without risking money.
 points:
 - 5x intraday leverage, margin tracking, stop loss / target and auto square-off at 3:20 PM
 - Yahoo, Stooq and NSE data fallback chain so prices keep flowing when a source fails
