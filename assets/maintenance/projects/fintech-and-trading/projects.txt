@@ -79,4 +79,4 @@ year: 2024
 image: inva-capital.jpg
 blurb: I designed and built the website for INVA Capital Markets: services, vision, ethics and risk pages, and an enquiry form.
 tags: Web, HTML/CSS, Responsive
-link: Visit site | https://www.invacapital.cv/
+link: Visit site | https://www.invainvest.com/
