@@ -15,18 +15,6 @@
 # points:
 # - What I did and the result
 
-org: INVA Capital Markets
-intro: co-founded and developed trading systems for
-role: Co-Founder & Software Developer - Trading Systems
-place: Remote
-dates: Oct 2025 - Aug 2026
-points:
-- Designed and built a cross-platform F&O trading automation and strategy testbed for NSE/BSE with 5x intraday leverage, margin tracking and auto square-off, plus SQL databases to analyze 100+ simulated option trades.
-- Added a 3-source market data pipeline (Yahoo, Stooq, NSE) and a Black-Scholes option chain with delta and PCR.
-- Built an automated scalping engine with RSI/volume confirmation, reversal detection and daily stop limits.
-- Built predictive momentum models (a weighted 1W-6M score and a regime classifier needing 3 of 5 signals to agree) that screen 50 F&O stocks, with dashboards for scan results and P&L.
-
----
 
 org: Whirlpool Corporation
 role: Intern - Cost, Quality & Product Development
