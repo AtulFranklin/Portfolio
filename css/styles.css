@@ -434,11 +434,11 @@ a.m-obj, a.m-obj:hover { color: var(--text); text-decoration: none; }
 
 /* ---------- computers: desk over the skyline ---------- */
 @media (min-width: 721px) {
-  /* crt, exp, about right; small objects under copy, blog under crt */
+  /* crt + about right, message under copy, blog under crt */
   .hero {
     display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); column-gap: 14px; row-gap: 8px; align-items: start;
     grid-template-areas:
-      "copy copy copy copy copy copy copy copy copy copy copy copy crt crt crt crt crt crt crt crt exp exp exp exp"
+      "copy copy copy copy copy copy copy copy copy copy copy copy crt crt crt crt crt crt crt crt . . . ."
       ". . . . . . . msg msg msg msg . . . blog blog blog blog . . about about about about";
     min-height: 100vh; min-height: 100svh;
     padding: 12px max(var(--gutter), calc((100% - var(--wrap)) / 2)) 120px;
@@ -451,6 +451,8 @@ a.m-obj, a.m-obj:hover { color: var(--text); text-decoration: none; }
   .hero-copy { grid-area: copy; align-self: end; align-self: last baseline; max-width: 600px; padding-right: 32px; }
   /* objects sit straight in the hero grid */
   .m-desk { display: contents; }
+  /* experience + education cards, phones only */
+  .m-obj[data-goto] { display: none; }
   .m-obj { position: relative; z-index: 2; }
   .m-obj img { margin: -6% 0 -6%; }
   .m-obj span { transition: color .2s; }
@@ -459,16 +461,14 @@ a.m-obj, a.m-obj:hover { color: var(--text); text-decoration: none; }
   /* kicker level with crt label */
   .m-obj-wide { grid-area: crt; align-self: end; align-self: last baseline; justify-content: center; margin-top: 98px; }
   .m-obj-wide img { width: 92%; margin: -4% 0 -6%; }
-  .m-obj[data-goto="experience"] { grid-area: exp; margin-top: 98px; }
   .m-obj[data-open="about"] { grid-area: about; }
-  .m-obj[data-goto="education"] { display: none; } /* phones only */
   .m-obj[data-open="contact"] { grid-area: msg; }
   .m-obj-blog { grid-area: blog; }
 }
 /* clear the top bar when narrow */
 @media (min-width: 721px) and (max-width: 1040px) {
   .hero { padding-top: 150px; }
-  .m-obj-wide, .m-obj[data-goto="experience"] { margin-top: 0; }
+  .m-obj-wide { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
