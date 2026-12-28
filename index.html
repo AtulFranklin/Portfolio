@@ -88,18 +88,10 @@
   <!-- certificate fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=20261113a" />
+  <link rel="stylesheet" href="css/styles.css?v=20261227a" />
   <link rel="stylesheet" href="css/books.css?v=20261113a" />
   <link rel="stylesheet" href="css/retro.css?v=20261106h" />
   <link rel="stylesheet" href="css/certificates.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to content</a>
@@ -134,17 +126,13 @@
   <main>
     <!-- ============ hero / desk ============ -->
     <section class="hero" id="top" aria-label="Atul's portfolio">
-      <div class="scene" id="scene" aria-hidden="true"></div>
-      <div class="scene-fallback" id="sceneFallback" hidden></div>
-      <div class="scene-label mono" id="sceneLabel" aria-hidden="true"></div>
-
       <div class="hero-copy">
         <h1 class="hero-title" id="heroTitle">Atul's Portfolio</h1>
         <p class="hero-tagline" id="heroTagline"></p>
         <p class="mono hero-kicker">Open to SWE &amp; fintech internships</p>
       </div>
 
-      <!-- mobile grid -->
+      <!-- desk objects -->
       <div class="m-desk" aria-label="Desk objects">
         <button type="button" class="m-obj m-obj-wide" data-open="why">
           <img src="assets/mobile/crt.webp" alt="" width="550" height="550" loading="eager" />
@@ -172,14 +160,7 @@
         </a>
       </div>
 
-      <p class="hero-hint mono" id="heroHint">Click anything on the desk</p>
       <a class="scroll-cue mono" href="#projects">Scroll<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-      <div class="loader mono" id="loader" role="status" aria-label="Loading the 3D desk">
-        <div class="term-load">
-          <p class="tl-line"><span class="term-p" aria-hidden="true">&gt;</span> loading<span class="tl-dots" aria-hidden="true"></span></p>
-          <p class="tl-line tl-fact" aria-hidden="true"><span class="term-p">&gt;</span> <span class="tl-tag"></span><span class="tl-text"></span><span class="term-cur"></span></p>
-        </div>
-      </div>
     </section>
 
     <!-- ============ 01 PROJECTS ============ -->
@@ -292,6 +273,6 @@
 
   <script src="js/content.js"></script>
   <!-- loads the rest of the scripts -->
-  <script src="js/maintenance.js?v=20261113a"></script>
+  <script src="js/maintenance.js?v=20261227a"></script>
 </body>
 </html>

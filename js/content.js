@@ -1,4 +1,4 @@
-// site name, place, ticker + fallback values
+// site name, place + fallback values
 // assets/maintenance/*.txt override these (see README)
 window.SITE = {
   name: "Atul Abraham",
@@ -16,13 +16,6 @@ window.SITE = {
 
   roles: ["Software Engineer", "Fintech Builder", "Trader", "Flutter Developer"],
 
-  // loading screen, real list in loading/fun-facts.txt
-  funFacts: [
-    "The first logged \"computer bug\" was a real moth, taped into the Harvard Mark II logbook in 1947.",
-    "Python is named after Monty Python's Flying Circus, not the snake.",
-    "The Apollo 11 guidance computer had about 4 KB of RAM.",
-  ],
-
   about: {
     lead:
       "I'm a Computer Science master's student at Stevens who trades the markets and builds the software behind them. Most of what I make started as a problem I had myself.",
@@ -39,16 +32,6 @@ window.SITE = {
 
   whyNote:
     "Most of my work so far has been in financial and trading systems, but I'm just as ready for general software development. Building software where a wrong number costs money has taught me to care about accuracy, edge cases and reliability, and that carries over to whatever your team is building.",
-
-  ticker: [
-    ["TRADE ON PAPER", "NSE · BSE · F&O"],
-    ["PRODUCTIVITY+", "8 modules"],
-    ["BIBLE+", "50+ translations"],
-    ["WHIRLPOOL BOM", "-50% upkeep"],
-    ["STEVENS MSCS", "'28"],
-    ["CLEAN SPIRIT AI", "on-device"],
-    ["WORLD TRANSIT", "4x speed"],
-  ],
 
   /* filled by maintenance.js, empty defaults */
   links: { email: "", linkedin: "", github: "", studio: "" },

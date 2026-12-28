@@ -16,10 +16,9 @@ Everything I update often lives in this folder as plain text files.
 | `education-and-skills/education.txt` | Schools and degrees |
 | `education-and-skills/skills.txt` | Skill rows (Category: items) |
 | `education-and-skills/certifications.txt` | Certificates |
-| `why-hire-me/why-hire-me.txt` | The section title (`title:` in the first block - used on the desk links, the section heading, the retro computer document and the 3D computer screen), then the "why hire me" cards |
+| `why-hire-me/why-hire-me.txt` | The section title (`title:` in the first block - used on the desk links, the section heading, and the retro computer document), then the "why hire me" cards |
 | `why-hire-me/closing.txt` | The last paragraph of the why hire me letter, above "Thanks for reading" |
 | `contact/contact.txt` | Email, profile links, resume, contact headline and message, and the `form key` that lets the Leave a message letter send to my inbox |
-| `loading/fun-facts.txt` | The fun facts typed out on the 3D desk loading screen, one per line |
 | `location.txt` | Where I am: the place under my name (top-left), in the footer and on the retro computer letter, plus the weather and local time under my name |
 | `domain-linker.txt` | The website domain (just the name, e.g. `atulabraham.site`) - copied into every file that needs it |
 | `blog/<post>/post.md` | Blog posts: one folder per post, the folder name is the web address (`/blog/<post>/`). `blog/_new-post-template/` is a blank post to copy |
@@ -48,8 +47,8 @@ Every .txt file starts with a short note and a copy-paste example.
 ## Change the why hire me title
 
 - The first block of `why-hire-me/why-hire-me.txt` is `title: Why hire Atul?` followed by a `---` line. It is not a card.
-- That one line names the section everywhere: the desk links, the section heading, the retro computer document and window, and the 3D computer screen.
-- The section heading adds a full stop unless the title already ends in `?`, `!` or `.`. On the computer screens the last word goes on its own big line.
+- That one line names the section everywhere: the desk links, the section heading, and the retro computer document and window.
+- The section heading adds a full stop unless the title already ends in `?`, `!` or `.`.
 - Leave it out or empty and the site uses "Why hire Atul?" (the preview banner flags it).
 
 ## Add a project

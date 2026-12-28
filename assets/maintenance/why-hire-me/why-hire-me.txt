@@ -3,9 +3,8 @@
 #
 # The first block (above the first ---) is the title, not a card:
 # title:    the name of this section everywhere on the site - the desk links,
-#           the section heading, the retro computer document and the 3D computer screen.
+#           the section heading and the retro computer document.
 #           The heading gets a full stop added unless the title ends in ? ! or .
-#           On the computer screens the last word goes on its own big line.
 #
 # Copy-paste example for the title:
 # title: Why work with me?

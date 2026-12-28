@@ -1111,7 +1111,6 @@
         S.busy = false;
         document.body.classList.remove("modal-open");
         window.dispatchEvent(new CustomEvent("desk:modal", { detail: false }));
-        window.dispatchEvent(new CustomEvent("desk:crateclose", { detail: o.id }));
         var f = o.returnTo;
         if (f && f !== document.body && document.contains(f) && typeof f.focus === "function") f.focus({ preventScroll: true });
         res();

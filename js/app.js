@@ -248,7 +248,6 @@
       stackDlg.close();
       const id = opened && opened.id;
       opened = null;
-      window.dispatchEvent(new CustomEvent("desk:crateclose", { detail: id }));
       if (id && window.BOOKS && typeof window.BOOKS.close === "function") window.BOOKS.close(id);
     };
     const S_cur = S.crates[currentCrate] && S.crates[currentCrate].id;
@@ -417,7 +416,4 @@
     { rootMargin: "0px 0px -8% 0px" }
   );
   $$(".reveal").forEach((el) => rev.observe(el));
-
-  /* ---------------- API for the 3D scene ---------------- */
-  window.DESK = { openCrate, openPanel, reduceMotion };
 })();
