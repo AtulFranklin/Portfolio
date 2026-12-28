@@ -10,13 +10,13 @@
 # dates: Sep 2026 - May 2028
 
 school: Stevens Institute of Technology
-degree: Master of Science in Computer Science
+degree: Master of Science in Computer Science · GPA 3.89/4.00
 place: Hoboken, NJ, USA
 dates: Sep 2026 - May 2028 (expected)
 
 ---
 
 school: Vellore Institute of Technology
-degree: Bachelor of Technology in Mechanical Engineering · GPA 3.89/4.00
+degree: Bachelor of Technology in Mechanical Engineering · GPA 8.52/10.00
 place: Chennai, India
 dates: Jul 2021 - Jul 2025
