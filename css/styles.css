@@ -439,7 +439,7 @@ a.m-obj, a.m-obj:hover { color: var(--text); text-decoration: none; }
     display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); column-gap: 14px; row-gap: 8px; align-items: start;
     grid-template-areas:
       "copy copy copy copy copy copy copy copy copy copy copy copy crt crt crt crt crt crt crt crt exp exp exp exp"
-      ". . . . msg msg msg msg . . . . . . blog blog blog blog . . about about about about";
+      ". . . . . . . msg msg msg msg . . . blog blog blog blog . . about about about about";
     min-height: 100vh; min-height: 100svh;
     padding: 12px max(var(--gutter), calc((100% - var(--wrap)) / 2)) 120px;
     background: #07080B url("../assets/skyline.jpg") center 35% / cover no-repeat;
