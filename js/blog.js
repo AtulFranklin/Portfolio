@@ -1,41 +1,32 @@
 // copy buttons on code blocks
-(function () {
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    return new Promise(function (ok, no) {
-      var t = document.createElement("textarea");
-      t.value = text;
-      t.setAttribute("readonly", "");
-      t.style.cssText = "position:fixed;top:-9999px;opacity:0";
-      document.body.appendChild(t);
-      t.select();
-      try { document.execCommand("copy") ? ok() : no(); } catch (e) { no(e); }
-      t.remove();
-    });
-  }
 
-  document.querySelectorAll(".code").forEach(function (box) {
-    var code = box.querySelector("pre code");
-    var bar = box.querySelector(".code-bar");
-    if (!code || !bar) return;
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "code-copy mono";
-    b.textContent = "Copy";
-    b.setAttribute("aria-live", "polite");
-    var timer;
-    b.addEventListener("click", function () {
-      copyText(code.textContent).then(
-        function () { b.textContent = "Copied"; b.classList.add("is-done"); },
-        function () { b.textContent = "Select and copy"; }
-      );
-      // restart the outline spin
-      b.classList.remove("is-spin");
-      void b.offsetWidth;
-      b.classList.add("is-spin");
-      clearTimeout(timer);
-      timer = setTimeout(function () { b.textContent = "Copy"; b.classList.remove("is-done", "is-spin"); }, 1900);
-    });
-    bar.appendChild(b);
+function addCopyButton(box) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "code-copy mono";
+  button.textContent = "Copy";
+  button.setAttribute("aria-live", "polite");
+  box.querySelector(".code-bar").append(button);
+
+  let timer;
+  button.addEventListener("click", async () => {
+    // restart the outline spin
+    button.classList.remove("is-spin");
+    void button.offsetWidth;
+    button.classList.add("is-spin");
+    try {
+      await navigator.clipboard.writeText(box.querySelector("pre code").textContent);
+      button.textContent = "Copied";
+      button.classList.add("is-done");
+    } catch {
+      button.textContent = "Select and copy";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      button.textContent = "Copy";
+      button.classList.remove("is-done", "is-spin");
+    }, 1900);
   });
-})();
+}
+
+document.querySelectorAll(".code").forEach(addCopyButton);

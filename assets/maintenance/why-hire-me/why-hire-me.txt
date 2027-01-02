@@ -2,8 +2,8 @@
 # Put a line with three dashes --- between cards. Lines starting with # are ignored.
 #
 # The first block (above the first ---) is the title, not a card:
-# title:    the name of this section everywhere on the site - the desk links,
-#           the section heading and the retro computer document.
+# title:    the name of this section everywhere on the site - the section heading
+#           and the retro computer document.
 #           The heading gets a full stop added unless the title ends in ? ! or .
 #
 # Copy-paste example for the title:

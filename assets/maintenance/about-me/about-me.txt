@@ -1,6 +1,5 @@
-# ABOUT ME - the About me section and panel (one entry only).
+# ABOUT ME - the About me section (one entry only).
 #
-# greeting:   the heading in the About me panel
 # photo:      my portrait. A bare file name means a photo in this folder,
 #             a path with a / starts from the website folder (assets/photo.jpg)
 # lead:       the first, larger paragraph
@@ -12,8 +11,7 @@
 # paragraph: One more paragraph about me.
 # roles: Software Engineer, Fintech Builder
 
-greeting: Hi, I'm Atul.
 photo: assets/photo.jpg
 lead: I'm a Computer Science master's student at Stevens who trades stocks, intraday and F&O, and builds the software behind it. Most of what I make started as a problem I had myself.
-paragraph: I designed Trade on Paper, an end-to-end F&O strategy testbed featuring 5x leverage, margin tracking, auto square-off, a Black-Scholes option chain, an automated scalping engine, and momentum models screening 50 F&O stocks. Small bugs can compound fast in trading software, I test rigorously before I trust a system, this habit led me to diagnose and patch a Java backtester overstating returns by 2x. I'm seeking Summer 2027 software engineering and fintech internships where speed, accuracy, and reliability matter. If your team is building software that can't afford to break, I'd love to connect.
+paragraph: I designed Trade on Paper, an end-to-end F&O strategy testbed featuring 5x leverage, margin tracking, auto square-off, a Black-Scholes option chain, an automated scalping engine, and automated momentum models screening 50+ F&O stocks and small cap stocks. Small bugs can compound fast in trading software so I test rigorously before I trust a system, this habit led me to diagnose and patch a Java backtester overstating returns by 2x. I'm seeking Summer 2027 software engineering and fintech internships where speed, accuracy, and reliability matter. However I'm not limited to just Trading software as you can see in my projects. If your team is building software that can't afford to break, I'd love to connect.
 roles: Software Engineer, Fintech Builder, Trader, Flutter Developer

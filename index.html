@@ -84,195 +84,803 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Pacifico&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Pacifico&family=VT323&display=swap" rel="stylesheet" />
   <!-- certificate fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=20261227d" />
-  <link rel="stylesheet" href="css/books.css?v=20261113a" />
-  <link rel="stylesheet" href="css/retro.css?v=20261106h" />
+  <!-- startup clock for up to 5s, main.js ends it sooner, not when coming back from the blog -->
+  <script>
+    if (!document.referrer.startsWith(location.origin)) {
+      const root = document.documentElement;
+      root.classList.add("loading");
+      setTimeout(() => root.classList.remove("loading"), 5000);
+    }
+  </script>
+  <!-- styles -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/panels.css" />
+  <link rel="stylesheet" href="css/letter.css" />
+  <link rel="stylesheet" href="css/books.css" />
+  <link rel="stylesheet" href="css/retro.css" />
   <link rel="stylesheet" href="css/certificates.css" />
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
+  <!-- startup clock, hidden once the page is ready -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-clock">
+      <svg viewBox="0 0 100 100">
+        <path d="M16.5 78.7C9.9 70.7 6.1 60.4 6.2 50.1C6.2 39.8 10.1 29.6 16.8 21.8C23.5 14.1 33.0 8.8 43.0 7.2C53.1 5.7 63.7 7.8 72.3 13.2C80.9 18.5 87.6 26.9 90.7 36.5C93.8 46.1 93.3 56.8 89.5 66.0C85.6 75.3 78.4 83.1 69.5 87.6C60.6 92.1 50.2 93.4 40.5 91.1L40.6 90.8C50.2 92.9 60.5 91.5 69.2 86.9C77.8 82.4 84.8 74.6 88.4 65.6C91.9 56.5 92.2 46.2 89.1 37.0C85.9 27.9 79.5 19.9 71.2 15.0C62.9 10.1 52.9 8.2 43.5 9.9C34.0 11.5 25.3 16.5 19.2 23.9C13.1 31.2 9.7 40.7 9.8 50.1C10.0 59.6 13.5 69.0 19.7 75.9Z" />
+        <circle cx="18.1" cy="77.3" r="2.1" />
+        <path d="M51.3 50.7L64.2 22.2L48.7 49.3ZM49.5 51.2L73.7 59.6L50.5 48.8Z" />
+        <circle cx="50" cy="50" r="3" />
+      </svg>
+    </div>
+  </div>
+  <!-- icons, shown with <svg><use href="#mail" /></svg> -->
+  <svg class="icon-set" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-3.6c0-1.7 1-2.9 2.4-2.9S16.5 11.5 16.5 13v4M12 10.5V17"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.3a2.9 2.9 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.8 5.5 3.1 5.5 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.1 9.5c0 4.6 2.8 5.7 5.5 6a2.9 2.9 0 0 0-.8 2.2V21"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="book-fintech" viewBox="0 0 24 24"><path d="M6 4v16M6 8h-2v7h4V8zM12 3v18M10 6h4v6h-4zM18 6v14M16 10h4v6h-4z"/></symbol>
+    <symbol id="book-apps" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="book-tools" viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.6 6.8.1-5.5 4.1 2 6.6L12 16l-5.5 3.9 2-6.6L3 9.2l6.8-.1z"/></symbol>
+    <symbol id="book-engineering" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.4"/></symbol>
+    <symbol id="book-star" viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></symbol>
+  </svg>
+
   <a class="skip" href="#projects">Skip to content</a>
 
   <!-- top bar -->
   <header class="topbar" id="topbar">
-    <div class="topbar-right">
-      <div class="topmeta" aria-label="Location, weather and views">
-        <span class="brand-meta mono" data-place>Hoboken, NJ, USA</span>
-        <span class="brand-wx mono" data-weather data-nosnippet></span>
-        <span class="brand-views mono" data-views data-nosnippet></span>
-      </div>
-      <nav class="topnav" aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="blog/">Blog</a>
-        <a class="btn btn-secondary btn-sm" data-resume href="assets/Atul_Abraham_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-      </nav>
+    <div class="topmeta" aria-label="Location, weather and views">
+      <!-- build:location -->
+      <span class="brand-meta mono">Hoboken, NJ, USA</span>
+      <span class="brand-wx mono" data-weather data-place="Hoboken, NJ, USA" data-lat="" data-lon="" data-nosnippet></span>
+      <!-- /build:location -->
+      <span class="brand-views mono" data-views data-nosnippet></span>
     </div>
+    <nav class="topnav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a class="nav-phone" href="blog/">Blog</a>
+      <!-- build:resume -->
+      <a class="btn btn-secondary btn-sm" data-resume href="assets/Atul_Abraham_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <!-- /build:resume -->
+    </nav>
   </header>
 
   <!-- section dots, desktop -->
   <nav class="dots" aria-label="Sections">
-    <a href="#top" data-dot="top" tabindex="-1" aria-label="Desk"></a>
+    <a href="#top" data-dot="top" tabindex="-1" aria-label="Top"></a>
     <a href="#projects" data-dot="projects" tabindex="-1" aria-label="Projects"></a>
-    <a href="#why" data-dot="why" tabindex="-1" aria-label="Why hire Atul?" data-why-title="label"></a>
+    <!-- build:why-dot -->
+    <a href="#why" data-dot="why" tabindex="-1" aria-label="Why hire Atul?"></a>
+    <!-- /build:why-dot -->
     <a href="#about" data-dot="about" tabindex="-1" aria-label="About and experience"></a>
     <a href="#education" data-dot="education" tabindex="-1" aria-label="Education"></a>
     <a href="#contact" data-dot="contact" tabindex="-1" aria-label="Contact"></a>
   </nav>
 
   <main>
-    <!-- ============ hero / desk ============ -->
+    <!-- ============ hero ============ -->
     <section class="hero" id="top" aria-label="Atul's portfolio">
       <div class="hero-copy">
-        <h1 class="hero-title" id="heroTitle">Atul's Portfolio</h1>
-        <p class="hero-tagline" id="heroTagline"></p>
-        <p class="mono hero-kicker">Open to SWE &amp; fintech internships</p>
+        <!-- build:hero -->
+        <h1 class="hero-title">Atul&#x27;s Portfolio</h1>
+        <p class="hero-tagline">I’m a Computer Science master’s student at Stevens Institute of Technology and I like to work with the technology behind financial instruments like stocks and options. I mainly build trading tools, fintech apps, AI workflows as well as automation and analysis tools.</p>
+        <p class="mono hero-kicker">Open to SWE, fintech &amp; trading internships</p>
+        <!-- /build:hero -->
       </div>
 
-      <!-- desk objects -->
-      <div class="m-desk" aria-label="Desk objects">
-        <button type="button" class="m-obj m-obj-wide" data-open="why">
-          <img src="assets/mobile/crt.webp" alt="" width="550" height="550" loading="eager" />
-          <span data-why-title>Why hire Atul?</span>
-        </button>
-        <button type="button" class="m-obj" data-goto="experience">
-          <img src="assets/mobile/roles.webp" alt="" width="550" height="550" loading="lazy" />
-          <span>Experience</span>
-        </button>
-        <button type="button" class="m-obj" data-open="about">
-          <img src="assets/mobile/frame.webp" alt="" width="550" height="550" loading="lazy" />
-          <span>About me</span>
-        </button>
-        <button type="button" class="m-obj" data-goto="education">
-          <img src="assets/mobile/nameplate.webp" alt="" width="550" height="550" loading="lazy" />
-          <span>Education</span>
-        </button>
-        <button type="button" class="m-obj" data-open="contact">
-          <img src="assets/mobile/envelope.webp" alt="" width="550" height="550" loading="lazy" />
-          <span>Leave a message</span>
-        </button>
-        <a class="m-obj m-obj-blog" href="blog/">
-          <img src="assets/mobile/notebook.webp" alt="" width="550" height="550" loading="lazy" />
-          <span>Blog</span>
-        </a>
-      </div>
-
-      <a class="scroll-cue mono" href="#projects">Scroll<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a class="scroll-cue mono" href="#projects">Scroll<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#down" /></svg></a>
     </section>
 
-    <!-- ============ 01 PROJECTS ============ -->
+    <!-- ============ 01 projects ============ -->
     <section class="section" id="projects" aria-labelledby="projects-h">
       <div class="wrap">
         <p class="num mono">01</p>
         <h2 id="projects-h">Projects.</h2>
         <p class="section-lead">Check out my Projects!</p>
-        <div class="crates" id="crateList"></div>
-        <button type="button" class="btn btn-secondary" id="allProjectsBtn">All projects, as a list <span aria-hidden="true">→</span></button>
+        <div class="bk-pile" role="list">
+          <!-- build:books -->
+          <div class="bk-item bk-cloth" role="listitem" style="--bk-hue: 37.0; --bk-sat: 45.0%; --bk-n: 5; z-index: 4">
+            <button type="button" class="bk-book" data-book="fintech-and-trading" aria-label="Open Fintech &amp; Trading - 5 projects">
+              <span class="bk-top" aria-hidden="true"></span>
+              <span class="bk-end" aria-hidden="true"></span>
+              <span class="bk-spine bk-v0" aria-hidden="true">
+                <span class="bk-cap"><i></i><i></i></span>
+                <svg class="bk-emb" viewBox="0 0 24 24"><use href="#book-fintech" /></svg>
+                <span class="bk-label"><span class="bk-title">Fintech &amp; Trading</span></span>
+                <span class="bk-meta"><span>5 projects</span><span>2024-2026</span></span>
+                <span class="bk-cap"><i></i><i></i></span>
+              </span>
+            </button>
+          </div>
+          <div class="bk-item bk-cloth" role="listitem" style="--bk-hue: 154.0; --bk-sat: 34.7%; --bk-n: 5; z-index: 3">
+            <button type="button" class="bk-book" data-book="mobile-apps" aria-label="Open Mobile Apps - 5 projects">
+              <span class="bk-top" aria-hidden="true"></span>
+              <span class="bk-end" aria-hidden="true"></span>
+              <span class="bk-spine bk-v1" aria-hidden="true">
+                <span class="bk-cap"><i></i><i></i></span>
+                <svg class="bk-emb" viewBox="0 0 24 24"><use href="#book-apps" /></svg>
+                <span class="bk-label"><span class="bk-title">Mobile Apps</span></span>
+                <span class="bk-meta"><span>5 projects</span><span>2025-2026</span></span>
+                <span class="bk-cap"><i></i><i></i></span>
+              </span>
+            </button>
+          </div>
+          <div class="bk-item bk-cloth" role="listitem" style="--bk-hue: 216.1; --bk-sat: 46.0%; --bk-n: 4; z-index: 2">
+            <button type="button" class="bk-book" data-book="tools-and-ai" aria-label="Open Tools &amp; AI - 4 projects">
+              <span class="bk-top" aria-hidden="true"></span>
+              <span class="bk-end" aria-hidden="true"></span>
+              <span class="bk-spine bk-v2" aria-hidden="true">
+                <span class="bk-cap"><i></i><i></i></span>
+                <svg class="bk-emb" viewBox="0 0 24 24"><use href="#book-tools" /></svg>
+                <span class="bk-label"><span class="bk-title">Tools &amp; AI</span></span>
+                <span class="bk-meta"><span>4 projects</span><span>2025-2026</span></span>
+                <span class="bk-cap"><i></i><i></i></span>
+              </span>
+            </button>
+          </div>
+          <div class="bk-item bk-cloth" role="listitem" style="--bk-hue: 17.2; --bk-sat: 46.0%; --bk-n: 3; z-index: 1">
+            <button type="button" class="bk-book" data-book="engineering" aria-label="Open Engineering - 3 projects">
+              <span class="bk-top" aria-hidden="true"></span>
+              <span class="bk-end" aria-hidden="true"></span>
+              <span class="bk-spine bk-v1" aria-hidden="true">
+                <span class="bk-cap"><i></i><i></i></span>
+                <svg class="bk-emb" viewBox="0 0 24 24"><use href="#book-engineering" /></svg>
+                <span class="bk-label"><span class="bk-title">Engineering</span></span>
+                <span class="bk-meta"><span>3 projects</span><span>2024</span></span>
+                <span class="bk-cap"><i></i><i></i></span>
+              </span>
+            </button>
+          </div>
+          <!-- /build:books -->
+        </div>
+        <button type="button" class="btn btn-secondary" data-open="list">All projects, as a list <span aria-hidden="true">→</span></button>
       </div>
     </section>
 
-    <!-- ============ 02 WHY HIRE ME ============ -->
+    <!-- ============ 02 why hire me ============ -->
     <section class="section section-alt" id="why" aria-labelledby="why-h">
       <div class="wrap">
         <p class="num mono">02</p>
-        <h2 id="why-h" data-why-title="heading">Why hire Atul?</h2>
-        <div class="crt" id="whyCrt"></div>
+        <!-- build:why-heading -->
+        <h2 id="why-h">Why hire Atul?</h2>
+        <!-- /build:why-heading -->
+        <!-- build:retro -->
+        <div class="rt-inline rt-on">
+          <div class="rt-monitor">
+            <div class="rt-recess">
+              <!-- data-stage: off, power, boot, setup, desk, doc or games, css shows the layers of each -->
+              <div class="rt-screen" data-stage="doc">
+                <div class="rt-content">
+                  <div class="rt-boot" aria-hidden="true"></div>
+                  <div class="rt-desk">
+                    <!-- menu bar -->
+                    <div class="rt-menubar">
+                      <span class="rt-mb-left" aria-hidden="true">
+                        <svg class="rt-mb-lamp"><use href="assets/retro-icons.svg#lamp" /></svg>
+                        <span class="rt-mb-item rt-mb-strong">Desk</span>
+                        <span class="rt-mb-item">File</span>
+                        <span class="rt-mb-item rt-mb-x">Edit</span>
+                        <span class="rt-mb-item rt-mb-x">View</span>
+                        <span class="rt-mb-item rt-mb-x">Window</span>
+                      </span>
+                      <span class="rt-mb-right">
+                        <button type="button" class="rt-mb-item rt-mb-shut" data-action="shut-down">Shut down</button>
+                        <span class="rt-clock" aria-hidden="true" data-nosnippet></span>
+                      </span>
+                    </div>
+                    <!-- desktop icons -->
+                    <div class="rt-icons">
+                      <button type="button" class="rt-icon rt-icon-doc" data-action="open-doc" title="Click to open" aria-label="Open why_hire_atul.doc">
+                        <svg class="rt-icon-img" aria-hidden="true"><use href="assets/retro-icons.svg#doc" /></svg>
+                        <span class="rt-icon-label">why_<wbr>hire_<wbr>atul.doc</span>
+                      </button>
+                      <a class="rt-icon rt-icon-projects" href="#projects">
+                        <svg class="rt-icon-img" aria-hidden="true"><use href="assets/retro-icons.svg#folder" /></svg>
+                        <span class="rt-icon-label">Projects</span>
+                      </a>
+                      <a class="rt-icon rt-icon-resume" href="assets/Atul_Abraham_Resume.pdf" target="_blank" rel="noopener">
+                        <svg class="rt-icon-img" aria-hidden="true"><use href="assets/retro-icons.svg#resume" /></svg>
+                        <span class="rt-icon-label">Resume</span>
+                      </a>
+                      <a class="rt-icon" href="mailto:atulfabraham@gmail.com">
+                        <svg class="rt-icon-img" aria-hidden="true"><use href="assets/retro-icons.svg#mail" /></svg>
+                        <span class="rt-icon-label">Mail</span>
+                      </a>
+                      <button type="button" class="rt-icon rt-icon-games" data-action="open-games" title="Click to open" aria-label="Open Games">
+                        <svg class="rt-icon-img" aria-hidden="true"><use href="assets/retro-icons.svg#games" /></svg>
+                        <span class="rt-icon-label">Games</span>
+                      </button>
+                      <span class="rt-icon rt-icon-trash" aria-hidden="true">
+                        <svg class="rt-icon-img"><use href="assets/retro-icons.svg#trash" /></svg>
+                        <span class="rt-icon-label">Trash</span>
+                      </span>
+                    </div>
+                    <p class="rt-desk-hint" aria-hidden="true">Click why_hire_atul.doc to open it.</p>
+                    <!-- setup dialog, shown while booting -->
+                    <div class="rt-setup" aria-hidden="true">
+                      <div class="rt-win rt-win-dialog">
+                        <div class="rt-titlebar">
+                          <span class="rt-wbtns"></span>
+                          <span class="rt-title">Setup</span>
+                          <span class="rt-wbtn rt-closebox"><svg><use href="assets/retro-icons.svg#close" /></svg></span>
+                        </div>
+                        <div class="rt-setup-body">
+                          <svg class="rt-setup-icon"><use href="assets/retro-icons.svg#monitor" /></svg>
+                          <div class="rt-setup-text">
+                            <p class="rt-setup-h">Setting up ATUL-OS...</p>
+                            <p class="rt-setup-sub">Please wait while Setup copies Atul's work to your desk.</p>
+                            <div class="rt-progress">
+                              <div class="rt-progress-well">
+                                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                              </div>
+                              <span class="rt-progress-pct">0%</span>
+                            </div>
+                            <p class="rt-setup-file">Copying: <span>/portfolio</span></p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- document window -->
+                    <div class="rt-win rt-win-doc">
+                      <div class="rt-titlebar">
+                        <span class="rt-tb-pad" aria-hidden="true"></span>
+                        <span class="rt-title">why_hire_atul.doc</span>
+                        <span class="rt-wbtns" aria-hidden="true">
+                          <span class="rt-wbtn rt-min"><i></i></span>
+                          <span class="rt-wbtn rt-max"><i></i></span>
+                        </span>
+                        <button type="button" class="rt-wbtn rt-closebox" data-action="close-doc" aria-label="Close document">
+                          <svg aria-hidden="true"><use href="assets/retro-icons.svg#close" /></svg>
+                        </button>
+                      </div>
+                      <div class="rt-menus">
+                        <div class="rt-filewrap">
+                          <button type="button" class="rt-menu rt-menu-btn" data-action="file-menu" aria-expanded="false"><u>F</u>ile</button>
+                          <div class="rt-dropdown" hidden>
+                            <a class="rt-mi" href="assets/Atul_Abraham_Resume.pdf" target="_blank" rel="noopener">Open resume (PDF)...</a>
+                            <a class="rt-mi" href="mailto:atulfabraham@gmail.com">Send as e-mail...</a>
+                            <span class="rt-msep" role="separator"></span>
+                            <button type="button" class="rt-mi rt-exit" data-action="close-doc">Exit</button>
+                          </div>
+                        </div>
+                        <span class="rt-menus-rest" aria-hidden="true">
+                          <span class="rt-menu"><u>E</u>dit</span>
+                          <span class="rt-menu"><u>V</u>iew</span>
+                          <span class="rt-menu"><u>I</u>nsert</span>
+                          <span class="rt-menu"><u>F</u>ormat</span>
+                          <span class="rt-menu"><u>T</u>ools</span>
+                          <span class="rt-menu"><u>H</u>elp</span>
+                        </span>
+                      </div>
+                      <div class="rt-toolbar" aria-hidden="true">
+                        <span class="rt-tgroup rt-tg-file">
+                          <span class="rt-tool"><svg><use href="assets/retro-icons.svg#new" /></svg></span>
+                          <span class="rt-tool"><svg><use href="assets/retro-icons.svg#open" /></svg></span>
+                          <span class="rt-tool"><svg><use href="assets/retro-icons.svg#save" /></svg></span>
+                          <span class="rt-tsep"></span>
+                          <span class="rt-tool"><svg><use href="assets/retro-icons.svg#print" /></svg></span>
+                          <span class="rt-tsep"></span>
+                        </span>
+                        <span class="rt-tgroup rt-tg-edit">
+                          <span class="rt-tool"><svg><use href="assets/retro-icons.svg#cut" /></svg></span>
+                          <span class="rt-tool"><svg><use href="assets/retro-icons.svg#copy" /></svg></span>
+                          <span class="rt-tool"><svg><use href="assets/retro-icons.svg#paste" /></svg></span>
+                          <span class="rt-tool"><svg><use href="assets/retro-icons.svg#undo" /></svg></span>
+                          <span class="rt-tsep"></span>
+                        </span>
+                        <span class="rt-select rt-font"><span>Times New Roman</span><i></i></span>
+                        <span class="rt-select rt-size"><span>12</span><i></i></span>
+                        <span class="rt-tsep"></span>
+                        <span class="rt-tool rt-glyph rt-pressed"><b>B</b></span>
+                        <span class="rt-tool rt-glyph"><i>I</i></span>
+                        <span class="rt-tool rt-glyph"><u>U</u></span>
+                        <span class="rt-tgroup rt-tg-align">
+                          <span class="rt-tsep"></span>
+                          <span class="rt-tool rt-pressed"><svg><use href="assets/retro-icons.svg#align-left" /></svg></span>
+                          <span class="rt-tool"><svg><use href="assets/retro-icons.svg#align-center" /></svg></span>
+                          <span class="rt-tool"><svg><use href="assets/retro-icons.svg#align-right" /></svg></span>
+                          <span class="rt-tool"><svg><use href="assets/retro-icons.svg#align-justify" /></svg></span>
+                        </span>
+                      </div>
+                      <div class="rt-ruler" aria-hidden="true">
+                        <div class="rt-ruler-scale">
+                          <span class="rt-ruler-text">
+                            <span class="rt-ruler-n" style="--i: 1">1</span>
+                            <span class="rt-ruler-n" style="--i: 2">2</span>
+                            <span class="rt-ruler-n" style="--i: 3">3</span>
+                            <span class="rt-ruler-n" style="--i: 4">4</span>
+                            <span class="rt-ruler-n" style="--i: 5">5</span>
+                            <span class="rt-ruler-n" style="--i: 6">6</span>
+                            <span class="rt-ruler-n" style="--i: 7">7</span>
+                            <span class="rt-ruler-n" style="--i: 8">8</span>
+                          </span>
+                          <span class="rt-ind rt-ind-l"></span>
+                          <span class="rt-ind rt-ind-r"></span>
+                        </div>
+                      </div>
+                      <div class="rt-work" tabindex="0" role="region" aria-label="Document: why_hire_atul.doc">
+                        <article class="rt-page">
+                          <p class="rt-doc-date" data-nosnippet>Hoboken, NJ, USA<br /><span class="rt-today"></span></p>
+                          <h3 class="rt-doc-title">Why hire Atul?</h3>
+                          <p class="rt-doc-lead">I&#x27;m a Computer Science master&#x27;s student at Stevens who trades stocks, intraday and F&amp;O, and builds the software behind it. Most of what I make started as a problem I had myself.</p>
+                          <h4 class="rt-doc-h">I&#x27;ve already built a trading engine</h4>
+                          <p class="rt-doc-p">I designed Trade on Paper, it is a F&amp;O testbed. It prices options, tracks margin on 5x leverage, squares off positions on time and switches data sources when one fails. It&#x27;s the kind of system where a small bug means a wrong P&amp;L, so I built it to keep working when a part of it doesn&#x27;t.</p>
+                          <h4 class="rt-doc-h">I check the numbers before I trust them</h4>
+                          <p class="rt-doc-p">A Java pairs trading backtester was reporting 64.4% returns when the real figure was 32.9%, because of a commission bug. I fixed it along with a max drawdown bug, and the PR was merged upstream with 34 JUnit tests.</p>
+                          <h4 class="rt-doc-h">I already know the trader&#x27;s side of the screen</h4>
+                          <p class="rt-doc-p">I trade myself, so margin, leverage, option Greeks and stop losses aren&#x27;t things I&#x27;d be learning on the job. I can talk to traders in their terms and build what they actually need.</p>
+                          <h4 class="rt-doc-h">I learn fast because I build to learn</h4>
+                          <p class="rt-doc-p">A trading simulator, a productivity suite, a reminders app, a Bible reader, two games, two offline AI apps and a browser extension, across Android, iOS, desktop and the web. Each one meant picking up something new, and each one went from idea to a working product.</p>
+                          <h4 class="rt-doc-h">AI makes me faster, not careless</h4>
+                          <p class="rt-doc-p">I use AI-assisted development every day and I&#x27;m experienced with the top frontier models, from planning and building to reviewing code. I know where these tools are strong and where they need checking, so I move fast without shipping blind.</p>
+                          <h4 class="rt-doc-h">I&#x27;ve already made a real team faster</h4>
+                          <p class="rt-doc-p">At Whirlpool I built a Google Apps Script ETL on SAP ERP exports and cut monthly bill-of-materials upkeep by more than half. I also drove 30+ corrective actions across 3 cross-functional teams, which taught me how changes actually get approved inside a company.</p>
+                          <p class="rt-doc-p rt-doc-note">Most of my work so far has been in financial and trading systems, but I&#x27;m just as ready for general software development. Building software where a wrong number costs money has taught me to care about accuracy, edge cases and reliability, and that carries over to whatever your team is building.</p>
+                          <p class="rt-doc-p rt-doc-close">Thanks for reading. If any of this fits what your team needs, write to me at <a href="mailto:atulfabraham@gmail.com">atulfabraham@gmail.com</a>, or open <a href="assets/Atul_Abraham_Resume.pdf" target="_blank" rel="noopener">my resume (PDF)</a>.</p>
+                          <p class="rt-doc-sign">Atul Abraham<span class="rt-caret" aria-hidden="true"></span></p>
+                        </article>
+                      </div>
+                      <div class="rt-status" aria-hidden="true">
+                        <span>Page 1 of 1</span>
+                        <span>Ln 1</span>
+                        <span>Col 1</span>
+                        <span class="rt-st-words">379 words</span>
+                        <span class="rt-st-ins">INS</span>
+                      </div>
+                    </div>
+                    <!-- games window, filled by js/retro/games-window.js -->
+                    <div class="rt-win rt-win-games" role="region" aria-label="Games">
+                      <div class="rt-titlebar">
+                        <span class="rt-tb-pad" aria-hidden="true"></span>
+                        <span class="rt-title">Games</span>
+                        <span class="rt-wbtns" aria-hidden="true">
+                          <span class="rt-wbtn rt-min"><i></i></span>
+                          <span class="rt-wbtn rt-max"><i></i></span>
+                        </span>
+                        <button type="button" class="rt-wbtn rt-closebox" data-action="close-games" aria-label="Close Games">
+                          <svg aria-hidden="true"><use href="assets/retro-icons.svg#close" /></svg>
+                        </button>
+                      </div>
+                      <div class="rt-menus">
+                        <button type="button" class="rt-menu rt-gm" data-action="select-game"><u>S</u>elect game</button>
+                        <button type="button" class="rt-menu rt-gm rt-gm-new" data-action="start-game" hidden><u>N</u>ew game</button>
+                        <button type="button" class="rt-menu rt-gm rt-gm-sound" data-action="toggle-sound"></button>
+                        <span class="rt-menu" aria-hidden="true"><u>H</u>elp</span>
+                      </div>
+                      <div class="rt-gbody"></div>
+                      <div class="rt-status rt-gstatus" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- power-on flash, glass and the buttons on top of the screen -->
+                <div class="rt-beam" aria-hidden="true"></div>
+                <div class="rt-glass" aria-hidden="true"></div>
+                <button type="button" class="rt-wake" data-action="power">
+                  <span class="rt-wake-msg">Press the power button</span>
+                  <span class="rt-sr">to switch the computer on</span>
+                </button>
+                <div class="rt-bootctl">
+                  <button type="button" class="rt-btn rt-skip" data-action="skip">Skip <span aria-hidden="true">&gt;&gt;</span><span class="rt-sr"> the boot sequence</span></button>
+                  <button type="button" class="rt-btn rt-off" data-action="shut-down">Power off</button>
+                </div>
+              </div>
+            </div>
+            <div class="rt-chin">
+              <span class="rt-badge" aria-hidden="true">ATUL-OS <em>2.6</em></span>
+              <span class="rt-vents" aria-hidden="true"></span>
+              <span class="rt-led" aria-hidden="true"></span>
+              <button type="button" class="rt-power" data-action="power" aria-label="Power button"><span aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <p class="rt-sr rt-live" aria-live="polite"></p>
+          <div class="rt-inline-cta">
+            <button type="button" class="btn btn-secondary btn-sm" data-retro-open><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#expand" /></svg>Full screen</button>
+            <p class="rt-cta-note">Opens the same document on a 1990s workstation.</p>
+          </div>
+        </div>
+        <!-- full screen version, js/retro/fullscreen.js puts a copy of the monitor in it -->
+        <dialog class="rt-dlg" aria-label="Why hire Atul? - retro computer">
+          <div class="rt-room"></div>
+          <p class="rt-sr rt-live" aria-live="polite"></p>
+        </dialog>
+        <!-- /build:retro -->
       </div>
     </section>
 
-    <!-- ============ 03 ABOUT + EXPERIENCE ============ -->
+    <!-- ============ 03 about + experience ============ -->
     <section class="section" id="about" aria-labelledby="about-h">
       <div class="wrap about-grid">
         <div class="about-text">
           <figure class="portrait">
-            <img src="assets/photo.jpg" alt="Portrait of Atul Abraham" width="853" height="1280" loading="lazy" />
+            <!-- build:portrait -->
+            <img src="assets/photo.jpg" alt="Portrait of Atul Abraham" width="1000" height="1218" loading="lazy" />
+            <!-- /build:portrait -->
             <figcaption class="mono">Atul Franklin Abraham</figcaption>
           </figure>
           <p class="num mono">03</p>
           <h2 id="about-h">About me.</h2>
-          <div id="aboutBody"></div>
+          <div class="about-body">
+            <!-- build:about -->
+            <p class="about-lead">I&#x27;m a Computer Science master&#x27;s student at Stevens who trades stocks, intraday and F&amp;O, and builds the software behind it. Most of what I make started as a problem I had myself.</p>
+            <p>I designed Trade on Paper, an end-to-end F&amp;O strategy testbed featuring 5x leverage, margin tracking, auto square-off, a Black-Scholes option chain, an automated scalping engine, and automated momentum models screening 50+ F&amp;O stocks and small cap stocks. Small bugs can compound fast in trading software so I test rigorously before I trust a system, this habit led me to diagnose and patch a Java backtester overstating returns by 2x. I&#x27;m seeking Summer 2027 software engineering and fintech internships where speed, accuracy, and reliability matter. However I&#x27;m not limited to just Trading software as you can see in my projects. If your team is building software that can&#x27;t afford to break, I&#x27;d love to connect.</p>
+            <div class="roles"><span class="role">Software Engineer</span><span class="role">Fintech Builder</span><span class="role">Trader</span><span class="role">Flutter Developer</span></div>
+            <!-- /build:about -->
+          </div>
         </div>
       </div>
       <div class="wrap">
         <h3 class="sub-h mono" id="experience">Experience</h3>
-        <ol class="timeline" id="experienceList"></ol>
+        <ol class="timeline">
+          <!-- build:experience -->
+          <li class="xcert reveal">
+            <article class="xcert-frame" aria-labelledby="job-1">
+              <div class="xcert-mat">
+                <div class="xcert-paper">
+                  <div class="xcert-in">
+                    <div class="xcert-phone">
+                      <span class="dates mono">Mar 2025 - Sep 2025</span>
+                      <span class="place mono">Pune, India</span>
+                    </div>
+                    <h4 class="xcert-org" id="job-1">Whirlpool Corporation</h4>
+                    <p class="xcert-phone role-name">Intern - Cost, Quality &amp; Product Development</p>
+                    <p class="xcert-name">Atul Franklin Abraham</p>
+                    <p class="xcert-text">has been employed by <strong>Whirlpool Corporation</strong> from <strong>March 2025</strong> to <strong>September 2025</strong> in the position of <strong>Intern - Cost, Quality &amp; Product Development</strong>.</p>
+                    <ul class="xcert-points" aria-label="Responsibilities">
+                      <li>Built a Google Apps Script (JavaScript) ETL tool that pulls SAP ERP component price CSVs for multiple product SKUs, cleans and groups the data by SKU and formats it into standard cost spec sheets, cutting BOM upkeep time by over 50%.</li>
+                      <li>The tool&#x27;s output became the cost spec source for managers, analysts and senior engineers, giving them automated reporting for component cost optimization.</li>
+                      <li>Led 30+ corrective actions and validation tests and worked with 3 cross-functional teams on budget planning and Engineering Change Requests (ECRs).</li>
+                    </ul>
+                    <footer class="xcert-foot">
+                      <p class="xcert-place"><span class="k">Location</span><span class="bar" aria-hidden="true">|</span>Pune, India</p>
+                      <img class="xcert-seal" src="assets/certificates/seal.webp" alt="" width="100" height="100" />
+                    </footer>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="xcert reveal">
+            <article class="xcert-frame" aria-labelledby="job-2">
+              <div class="xcert-mat">
+                <div class="xcert-paper">
+                  <div class="xcert-in">
+                    <div class="xcert-phone">
+                      <span class="dates mono">Aug 2023 - Sep 2023</span>
+                      <span class="place mono">Chennai, India</span>
+                    </div>
+                    <h4 class="xcert-org" id="job-2">Motherson Automotive Technologies &amp; Engineering</h4>
+                    <p class="xcert-phone role-name">Trainee Intern - Quality Control (Exports)</p>
+                    <p class="xcert-name">Atul Franklin Abraham</p>
+                    <p class="xcert-text">has been employed by <strong>Motherson Automotive Technologies &amp; Engineering</strong> from <strong>August 2023</strong> to <strong>September 2023</strong> in the position of <strong>Trainee Intern - Quality Control (Exports)</strong>.</p>
+                    <ul class="xcert-points" aria-label="Responsibilities">
+                      <li>Monitored production operations for adherence to quality control standards.</li>
+                      <li>Learned production planning, resource allocation, lean kaizen, risk assessment and operations management.</li>
+                    </ul>
+                    <footer class="xcert-foot">
+                      <p class="xcert-place"><span class="k">Location</span><span class="bar" aria-hidden="true">|</span>Chennai, India</p>
+                      <img class="xcert-seal" src="assets/certificates/seal.webp" alt="" width="100" height="100" />
+                    </footer>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+          <!-- /build:experience -->
+        </ol>
       </div>
     </section>
 
-    <!-- ============ 04 EDUCATION ============ -->
+    <!-- ============ 04 education + skills ============ -->
     <section class="section section-alt" id="education" aria-labelledby="edu-h">
       <div class="wrap">
         <p class="num mono">04</p>
-        <h2 id="edu-h">Education & skills.</h2>
-        <div class="edu-grid" id="educationList"></div>
+        <h2 id="edu-h">Education &amp; skills.</h2>
+        <div class="edu-grid">
+          <!-- build:education -->
+          <article class="ecert reveal" aria-labelledby="school-1">
+            <div class="ecert-paper">
+              <span class="ecert-rule" aria-hidden="true"></span>
+              <img class="ecert-corner tl" src="assets/certificates/corner.webp" alt="" width="120" height="120" />
+              <img class="ecert-corner tr" src="assets/certificates/corner.webp" alt="" width="120" height="120" />
+              <img class="ecert-corner bl" src="assets/certificates/corner.webp" alt="" width="120" height="120" />
+              <img class="ecert-corner br" src="assets/certificates/corner.webp" alt="" width="120" height="120" />
+              <div class="ecert-body">
+                <h3 class="ecert-school" id="school-1">Stevens Institute of Technology</h3>
+                <p class="ecert-name">Atul Franklin Abraham</p>
+                <p class="ecert-degree">Master of Science in Computer Science · GPA 3.89/4.00</p>
+                <p class="ecert-meta"><span>Sep 2026 - May 2028 (expected)</span><span class="ecert-sep" aria-hidden="true"></span><span>Hoboken, NJ, USA</span></p>
+                <img class="ecert-laurel" src="assets/certificates/laurel.webp" alt="" width="100" height="96" />
+              </div>
+            </div>
+          </article>
+          <article class="ecert reveal" aria-labelledby="school-2">
+            <div class="ecert-paper">
+              <span class="ecert-rule" aria-hidden="true"></span>
+              <img class="ecert-corner tl" src="assets/certificates/corner.webp" alt="" width="120" height="120" />
+              <img class="ecert-corner tr" src="assets/certificates/corner.webp" alt="" width="120" height="120" />
+              <img class="ecert-corner bl" src="assets/certificates/corner.webp" alt="" width="120" height="120" />
+              <img class="ecert-corner br" src="assets/certificates/corner.webp" alt="" width="120" height="120" />
+              <div class="ecert-body">
+                <h3 class="ecert-school" id="school-2">Vellore Institute of Technology</h3>
+                <p class="ecert-name">Atul Franklin Abraham</p>
+                <p class="ecert-degree">Bachelor of Technology in Mechanical Engineering · GPA 8.52/10.00</p>
+                <p class="ecert-meta"><span>Jul 2021 - Jul 2025</span><span class="ecert-sep" aria-hidden="true"></span><span>Chennai, India</span></p>
+                <img class="ecert-laurel" src="assets/certificates/laurel.webp" alt="" width="100" height="96" />
+              </div>
+            </div>
+          </article>
+          <!-- /build:education -->
+        </div>
         <div class="two-col">
           <div>
             <h3 class="sub-h mono">Skills</h3>
-            <dl class="skills" id="skillsList"></dl>
+            <dl class="skills">
+              <!-- build:skills -->
+              <div>
+                <dt>Trading</dt>
+                <dd>Experienced in stock, intraday, and futures &amp; derivatives (F&amp;O) trading</dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>Python, Java, Dart, SQL, JavaScript, HTML/CSS</dd>
+              </div>
+              <div>
+                <dt>Frameworks &amp; Libraries</dt>
+                <dd>FastAPI, Flutter, Firebase (Auth), JUnit, unittest</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>Git, GitHub, Gradle, Android Studio, PostgreSQL, Google Apps Script, LLMs, Linux</dd>
+              </div>
+              <div>
+                <dt>Concepts</dt>
+                <dd>Data Structures, OOP, Unit Testing, API Integration, Database Design &amp; Data Modeling, Query Optimization, ETL &amp; Data Pipelines, Data Validation, Statistical Analysis, Risk Analytics, Backtesting, Options Pricing (Black-Scholes, Greeks)</dd>
+              </div>
+              <div>
+                <dt>Mobile</dt>
+                <dd>Kotlin (Android), Riverpod</dd>
+              </div>
+              <div>
+                <dt>Platforms</dt>
+                <dd>Windows, macOS, Linux, Android, iOS</dd>
+              </div>
+              <div>
+                <dt>Ways of working</dt>
+                <dd>Agile, UI/UX design, technical documentation, AI-assisted development</dd>
+              </div>
+              <div>
+                <dt>Engineering</dt>
+                <dd>SOLIDWORKS, ANSYS Workbench</dd>
+              </div>
+              <!-- /build:skills -->
+            </dl>
           </div>
           <div>
             <h3 class="sub-h mono">Certifications</h3>
-            <ul class="certs" id="certList"></ul>
+            <ul class="certs">
+              <!-- build:certifications -->
+              <li>
+                <span>Python Programming: Python Bootcamp for Beginners<span class="by">Udemy</span></span>
+                <span class="when mono">Dec 2025</span>
+              </li>
+              <li>
+                <span>Java Fundamentals Course for Beginners<span class="by">Udemy</span></span>
+                <span class="when mono">Feb 2025</span>
+              </li>
+              <li>
+                <span>Building AI Solutions Using Advanced Algorithms and Open Source Frameworks<span class="by">IBM</span></span>
+                <span class="when mono">Oct 2024</span>
+              </li>
+              <li>
+                <span>Getting Started with Enterprise Data Science<span class="by">IBM</span></span>
+                <span class="when mono">Aug 2024</span>
+              </li>
+              <li>
+                <span>Getting Started with Enterprise-grade AI<span class="by">IBM</span></span>
+                <span class="when mono">Aug 2024</span>
+              </li>
+              <li>
+                <span>Six Sigma White Belt</span>
+                <span class="when mono">Jul 2024</span>
+              </li>
+              <li>
+                <span>Advanced C++<span class="by">IIT Bombay</span></span>
+                <span class="when mono">Feb 2022</span>
+              </li>
+              <li>
+                <span>Python 3.4.3<span class="by">IIT Bombay</span></span>
+                <span class="when mono">Feb 2022</span>
+              </li>
+              <!-- /build:certifications -->
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 05 CONTACT ============ -->
+    <!-- ============ 05 contact ============ -->
     <section class="section contact" id="contact" aria-labelledby="contact-h">
       <div class="wrap contact-grid">
         <div class="contact-main">
           <p class="num mono">05</p>
-          <h2 id="contact-h" class="contact-h term"><span class="term-line"><span class="term-p" aria-hidden="true">&gt;</span> Wanna talk about exciting technologies or opportunities?</span> <span class="term-line term-accent"><span class="term-p" aria-hidden="true">&gt;</span> Contact me<span class="term-cur" aria-hidden="true"></span></span></h2>
-          <div class="contact-actions" id="contactActions"></div>
+          <h2 id="contact-h" class="contact-h">
+            <!-- build:contact-heading -->
+            <span class="term-line"><span class="term-p" aria-hidden="true">&gt;</span> <span class="tw">Wanna</span> <span class="tw">talk</span> <span class="tw">about</span> <span class="tw">exciting</span> <span class="tw">technologies</span> <span class="tw">or</span> <span class="tw">opportunities?</span></span>
+            <span class="term-line term-accent"><span class="term-p" aria-hidden="true">&gt;</span> <span class="tw">Contact</span> <span class="tw">me</span></span>
+            <!-- /build:contact-heading -->
+          </h2>
+          <!-- build:contact -->
+          <div class="contact-actions contact-links">
+            <a class="contact-link primary" href="mailto:atulfabraham@gmail.com?subject=Hello%20Atul"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mail" /></svg>Email me</a>
+            <a class="contact-link" href="https://www.linkedin.com/in/atulfranklin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#linkedin" /></svg>LinkedIn</a>
+            <a class="contact-link" href="https://github.com/AtulFranklin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#github" /></svg>GitHub</a>
+            <a class="contact-link" href="assets/Atul_Abraham_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#file" /></svg>Résumé (PDF)</a>
+          </div>
+          <p class="email-line">atulfabraham@gmail.com<button type="button" class="mono" data-copy="atulfabraham@gmail.com">Copy</button></p>
+          <!-- /build:contact -->
         </div>
-        <div class="contact-letter" id="contactLetter"></div>
+        <div class="contact-letter">
+          <!-- build:letter -->
+          <div class="letter">
+            <div class="letter-paper">
+              <div class="letter-stamp" aria-hidden="true"><span>AA</span><small>Airmail</small></div>
+              <h3 class="letter-title" id="letter-h">Leave me a message</h3>
+              <form class="letter-form" novalidate aria-labelledby="letter-h" data-email="atulfabraham@gmail.com" data-key="af8d1c3f-62ad-4687-9d0a-c03c61057a88">
+                <textarea name="message" rows="6" maxlength="4000" placeholder="Dear Atul," aria-label="Your message" required></textarea>
+                <div class="letter-from">
+                  <input name="name" type="text" maxlength="120" autocomplete="name" placeholder="Your name" aria-label="Your name (optional)" />
+                  <input name="from" type="email" maxlength="200" autocomplete="email" placeholder="Your email, if you would like a reply" aria-label="Your email (optional)" />
+                </div>
+                <input class="letter-trap" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <div class="letter-send">
+                  <button type="submit" class="btn btn-primary btn-sm">Send<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#send" /></svg></button>
+                  <p class="letter-status" aria-live="polite"></p>
+                  <a class="letter-mail" href="mailto:atulfabraham@gmail.com">atulfabraham@gmail.com</a>
+                </div>
+              </form>
+            </div>
+          </div>
+          <!-- /build:letter -->
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footer-row">
-      <span>Atul Franklin Abraham · <span data-place>Hoboken, NJ, USA</span></span>
+      <!-- build:footer -->
+      <span>Atul Franklin Abraham · Hoboken, NJ, USA</span>
+      <!-- /build:footer -->
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- project stack overlay -->
+  <!-- project cards, phones -->
   <dialog class="overlay" id="stackDialog" aria-labelledby="stackTitle">
     <div class="overlay-head">
       <div class="pill-head">
-        <span id="stackTitle">Crate</span>
-        <button type="button" class="icon-btn" data-close aria-label="Close">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
+        <span id="stackTitle"></span>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#close" /></svg></button>
       </div>
     </div>
     <div class="stack" id="stackBody" tabindex="-1"></div>
     <div class="overlay-foot">
-      <span class="mono hint" id="stackHint">Scroll, or use ← → for the next crate</span>
-      <button type="button" class="btn btn-secondary btn-sm" id="nextCrateBtn">Next crate <span aria-hidden="true">→</span></button>
+      <span class="mono hint">Scroll, or use ← → for the next crate</span>
+      <button type="button" class="btn btn-secondary btn-sm" id="nextStackBtn"></button>
     </div>
   </dialog>
 
-  <!-- panel overlay -->
-  <dialog class="overlay overlay-panel" id="panelDialog" aria-labelledby="panelTitle">
+  <!-- popup, shows one of the templates below -->
+  <dialog class="overlay" id="panelDialog" aria-labelledby="panelTitle">
     <div class="overlay-head">
       <div class="pill-head">
-        <span id="panelTitle">Panel</span>
-        <button type="button" class="icon-btn" data-close aria-label="Close">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
+        <span id="panelTitle"></span>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#close" /></svg></button>
       </div>
     </div>
     <div class="panel-body" id="panelBody" tabindex="-1"></div>
   </dialog>
 
-  <script src="js/content.js"></script>
-  <!-- loads the rest of the scripts -->
-  <script src="js/maintenance.js?v=20261227a"></script>
+  <!-- build:panels -->
+  <template id="panel-list" data-title="All projects">
+    <div class="panel">
+      <h3>Everything, as a list.</h3>
+      <div class="list-group">
+        <h4>Fintech &amp; Trading</h4>
+        <button type="button" class="list-row" data-book="fintech-and-trading" data-project="Trade on Paper">
+          <span class="t">Trade on Paper<span class="s">Flutter · Dart · Firebase · SQL · Quant</span></span>
+          <span class="y">2026</span>
+        </button>
+        <button type="button" class="list-row" data-book="fintech-and-trading" data-project="Pairs Trading Backtester">
+          <span class="t">Pairs Trading Backtester<span class="s">Java · Gradle · JUnit · Quant</span></span>
+          <span class="y">2026</span>
+        </button>
+        <button type="button" class="list-row" data-book="fintech-and-trading" data-project="Trade Order Matching Simulator">
+          <span class="t">Trade Order Matching Simulator<span class="s">Java · Order book · Market microstructure</span></span>
+          <span class="y">2025</span>
+        </button>
+        <button type="button" class="list-row" data-book="fintech-and-trading" data-project="Company Financial Analyzer">
+          <span class="t">Company Financial Analyzer<span class="s">Python · FastAPI · PostgreSQL · SEC EDGAR</span></span>
+          <span class="y">2024</span>
+        </button>
+        <button type="button" class="list-row" data-book="fintech-and-trading" data-project="INVA Capital Markets">
+          <span class="t">INVA Capital Markets<span class="s">Web · HTML/CSS · Responsive</span></span>
+          <span class="y">2024</span>
+        </button>
+      </div>
+      <div class="list-group">
+        <h4>Mobile Apps</h4>
+        <button type="button" class="list-row" data-book="mobile-apps" data-project="Productivity Plus">
+          <span class="t">Productivity Plus<span class="s">Flutter · Kotlin · iOS · UI/UX</span></span>
+          <span class="y">2026</span>
+        </button>
+        <button type="button" class="list-row" data-book="mobile-apps" data-project="Bible+">
+          <span class="t">Bible+<span class="s">Flutter · Offline-first · Android widget</span></span>
+          <span class="y">2026</span>
+        </button>
+        <button type="button" class="list-row" data-book="mobile-apps" data-project="Reminders Plus">
+          <span class="t">Reminders Plus<span class="s">Flutter · Notifications</span></span>
+          <span class="y">2025</span>
+        </button>
+        <button type="button" class="list-row" data-book="mobile-apps" data-project="World Transit Sim">
+          <span class="t">World Transit Sim<span class="s">Flutter · Riverpod · Game</span></span>
+          <span class="y">2026</span>
+        </button>
+        <button type="button" class="list-row" data-book="mobile-apps" data-project="Grand Roulette">
+          <span class="t">Grand Roulette<span class="s">Flutter · CustomPainter · Game</span></span>
+          <span class="y">2025</span>
+        </button>
+      </div>
+      <div class="list-group">
+        <h4>Tools &amp; AI</h4>
+        <button type="button" class="list-row" data-book="tools-and-ai" data-project="Clean Spirit AI">
+          <span class="t">Clean Spirit AI<span class="s">Flutter · On-device LLM · LiteRT · llama.cpp</span></span>
+          <span class="y">2026</span>
+        </button>
+        <button type="button" class="list-row" data-book="tools-and-ai" data-project="CodeBot">
+          <span class="t">CodeBot<span class="s">Python · Ollama · LLM tools</span></span>
+          <span class="y">2026</span>
+        </button>
+        <button type="button" class="list-row" data-book="tools-and-ai" data-project="My Job AutoFill">
+          <span class="t">My Job AutoFill<span class="s">JavaScript · Chrome extension · Web Crypto</span></span>
+          <span class="y">2026</span>
+        </button>
+        <button type="button" class="list-row" data-book="tools-and-ai" data-project="BOM Price Tracker">
+          <span class="t">BOM Price Tracker<span class="s">Apps Script · Automation · Whirlpool</span></span>
+          <span class="y">2025</span>
+        </button>
+      </div>
+      <div class="list-group">
+        <h4>Engineering</h4>
+        <button type="button" class="list-row" data-book="engineering" data-project="Polymer Composite Spur Gear">
+          <span class="t">Polymer Composite Spur Gear<span class="s">Capstone · Mechanical design · Materials</span></span>
+          <span class="y">B.Tech</span>
+        </button>
+        <button type="button" class="list-row" data-book="engineering" data-project="Mechatronic Simulators">
+          <span class="t">Mechatronic Simulators<span class="s">Python · matplotlib · numpy · Physics</span></span>
+          <span class="y">2024</span>
+        </button>
+        <button type="button" class="list-row" data-book="engineering" data-project="Car Body Crash Test">
+          <span class="t">Car Body Crash Test<span class="s">SOLIDWORKS · ANSYS · FEA</span></span>
+          <span class="y">B.Tech</span>
+        </button>
+      </div>
+    </div>
+  </template>
+  <!-- /build:panels -->
 </body>
 </html>

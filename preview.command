@@ -1,8 +1,5 @@
 #!/bin/bash
-# preview.command - double-click on the Mac to preview the site with your
-# assets/maintenance files. Starts a small local web server in this folder
-# and opens the browser. Close this Terminal window (or press Ctrl+C) to stop.
-
+# local preview - double-click on the mac, rebuilds on every page refresh
 cd "$(dirname "$0")" || exit 1
 
 if ! command -v python3 >/dev/null 2>&1; then
@@ -11,27 +8,15 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit 1
 fi
 
+# commit hook on
+git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks
+
 # port 8000, or the next free one
 PORT=8000
 while lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; do
   PORT=$((PORT + 1))
 done
 
-# domain sync
-# turn on the commit hook (once per computer)
-git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks
-python3 tools/link-domain.py
-# location sync
-python3 tools/link-location.py
-# blog pages
-python3 tools/build-blog.py
-
-URL="http://127.0.0.1:$PORT/"
-echo "Previewing $(pwd)"
-echo "Open $URL - press Ctrl+C or close this window to stop."
-
-# open the browser a second after the server starts
-( sleep 1; open "$URL" 2>/dev/null || xdg-open "$URL" 2>/dev/null ) &
-
-# --bind keeps the preview on this Mac only (not visible to other devices on the network)
-exec python3 -m http.server "$PORT" --bind 127.0.0.1
+# open the browser once the server is up
+( sleep 1; open "http://127.0.0.1:$PORT/" ) &
+exec python3 tools/preview.py "$PORT"

@@ -1,14 +1,14 @@
 # Updating the website
 
-Everything I update often lives in this folder as plain text files.
+Everything I update often lives in this folder as plain text files. `tools/build.py` writes them into the site. It runs by itself in the preview and before every commit.
 
 ## What each folder controls
 
 | Folder / file | What it changes on the site |
 | --- | --- |
 | `hero/hero.txt` | The top of the page: small line above the title, big title, tagline |
-| `about-me/about-me.txt` | About me: panel heading, portrait photo, lead paragraph, body paragraphs, role cards |
-| `projects/books.txt` | Which project books are on the desk, and their order |
+| `about-me/about-me.txt` | About me: portrait photo, lead paragraph, body paragraphs, role cards |
+| `projects/books.txt` | Which project books are in the pile, and their order |
 | `projects/<book>/book.txt` | A book's cover: title, blurb, colour, emblem |
 | `projects/<book>/projects.txt` | The projects inside that book (plus their photos in the same folder) |
 | `projects/_new-book-template/` | A blank book to copy for a new one |
@@ -16,7 +16,7 @@ Everything I update often lives in this folder as plain text files.
 | `education-and-skills/education.txt` | Schools and degrees |
 | `education-and-skills/skills.txt` | Skill rows (Category: items) |
 | `education-and-skills/certifications.txt` | Certificates |
-| `why-hire-me/why-hire-me.txt` | The section title (`title:` in the first block - used on the desk links, the section heading, and the retro computer document), then the "why hire me" cards |
+| `why-hire-me/why-hire-me.txt` | The section title (`title:` in the first block - used on the section heading and the retro computer document), then the "why hire me" cards |
 | `why-hire-me/closing.txt` | The last paragraph of the why hire me letter, above "Thanks for reading" |
 | `contact/contact.txt` | Email, profile links, resume, contact headline and message, and the `form key` that lets the Leave a message letter send to my inbox |
 | `location.txt` | Where I am: the place under my name (top-left), in the footer and on the retro computer letter, plus the weather and local time under my name |
@@ -39,17 +39,17 @@ Every .txt file starts with a short note and a copy-paste example.
 ## Change the hero or About me
 
 - `hero/hero.txt` has three fields: `kicker` (small line above the title), `title` and `tagline`.
-- `about-me/about-me.txt`: `greeting` (the panel heading), `photo`, `lead` (the first, larger paragraph), one `paragraph:` line per body paragraph in order, and `roles` (role cards, separated by commas).
+- `about-me/about-me.txt`: `photo`, `lead` (the first, larger paragraph), one `paragraph:` line per body paragraph in order, and `roles` (role cards, separated by commas).
 - To add a paragraph, add another `paragraph:` line where it should go. To remove one, delete its line or put `#` in front.
 - New photo: drop it in the `about-me` folder and write its file name after `photo:` (or keep `photo: assets/photo.jpg` and replace that file).
-- If a field is left empty, the site keeps its built-in text for it and the preview banner flags it.
+- `title`, `tagline`, `photo` and `lead` cannot be empty, the build stops and names the field.
 
 ## Change the why hire me title
 
 - The first block of `why-hire-me/why-hire-me.txt` is `title: Why hire Atul?` followed by a `---` line. It is not a card.
-- That one line names the section everywhere: the desk links, the section heading, and the retro computer document and window.
+- That one line names the section everywhere: the section heading and the retro computer document and window.
 - The section heading adds a full stop unless the title already ends in `?`, `!` or `.`.
-- Leave it out or empty and the site uses "Why hire Atul?" (the preview banner flags it).
+- Leave it out or empty and the site uses "Why hire Atul?" (the Terminal window says so).
 
 ## Add a project
 
@@ -76,7 +76,7 @@ Every .txt file starts with a short note and a copy-paste example.
 2. In `post.md`, fill in the header: `title`, `date` (YYYY-MM-DD), `summary` (one or two sentences for the list and Google) and `tags` (comma separated). Remove the `draft: yes` line when it's ready to go live.
 3. Below the `---` line, write the post in markdown: `## Heading`, `**bold**`, `*italic*`, `` `code` ``, `[link](https://address)`, `- list`, `1. list`, `> quote`. Code block: a line of three backticks plus the language (e.g. `python`), the code, then three backticks on their own line. In the header `#` lines are comments, below `---` a `#` starts a heading.
 4. Photos: drop them in the post folder and write `![what it shows](photo.jpg)`.
-5. Preview with `preview.command` (or just commit). Both rebuild the pages in `blog/` and add the post to `sitemap.xml`. Newest date shows first.
+5. Preview with `preview.command` (or just commit). Both build the pages in `blog/` and add the post to `sitemap.xml`. Newest date shows first.
 
 Remove a post: delete its folder (or add `draft: yes` to hide it), then commit. The old page stays in the website's `blog/<post>/` folder until I delete that folder by hand - the build prints a reminder.
 
@@ -84,7 +84,7 @@ Remove a post: delete its folder (or add `draft: yes` to hide it), then commit. 
 
 1. Open `location.txt` and change `place:` (City, State, Country, e.g. `place: Jersey City, NJ, USA`).
 2. Optional: add `lat:` and `lon:` lines for an exact weather spot. Leave them out and the site looks the place up by name.
-3. Preview or commit. `preview.command`, `link-domain.command` and every commit copy the place into `index.html` and `js/content.js`.
+3. Preview or commit, both copy the place into the pages.
 4. The weather and local time under my name follow the new place on their own.
 
 `education.txt` keeps each school's own `place:`, so changing my location doesn't move my schools.
@@ -103,10 +103,10 @@ Remove a post: delete its folder (or add `draft: yes` to hide it), then commit. 
 
 ## Preview before pushing
 
-- Easiest: double-click `preview.command` in the website folder. It starts a small local server and opens the site in the browser.
-- Or in Terminal, inside the website folder: `python3 -m http.server 8000`, then open http://localhost:8000
-- Opening `index.html` directly will not load these files - use one of the options above.
-- If a file has a problem, the preview shows a small banner naming the file.
+- Double-click `preview.command` in the website folder. It opens the site in the browser.
+- Edit a text file, save, refresh the page. Every refresh builds the site again.
+- If a file has a problem, the Terminal window names the file and the line. The site stays as it was until it is fixed.
+- To build without a preview: `python3 tools/build.py` in the website folder.
 
 ## Tips
 

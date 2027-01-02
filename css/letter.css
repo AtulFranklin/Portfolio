@@ -1,0 +1,249 @@
+/* ---------- letter ---------- */
+.letter {
+  position: relative;
+  --lp: 30px;
+}
+.letter-paper {
+  position: relative;
+  color: var(--paper-ink);
+  border-radius: 6px;
+  padding: 30px 30px 24px;
+  background:
+    linear-gradient(
+      to right,
+      transparent 46px,
+      rgba(255, 107, 107, 0.28) 46px,
+      rgba(255, 107, 107, 0.28) 47.5px,
+      transparent 47.5px
+    ),
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%), var(--paper);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 30px 60px -24px rgba(0, 0, 0, 0.75),
+    0 6px 16px -8px rgba(0, 0, 0, 0.5);
+  transform: rotate(-0.6deg);
+  transition: transform 0.4s var(--ease);
+}
+.contact-letter .letter-paper:focus-within,
+.contact-letter .letter-paper:hover {
+  transform: rotate(0deg);
+}
+/* second sheet behind */
+.letter {
+  isolation: isolate;
+}
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 8px -8px -8px 8px;
+  z-index: -1;
+  border-radius: 6px;
+  background: #e2d9c6;
+  transform: rotate(1.4deg);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+}
+.letter-title {
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  padding-left: var(--lp);
+  padding-right: 74px;
+}
+.letter-stamp {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 56px;
+  height: 68px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: var(--amber);
+  color: var(--amber-ink);
+  transform: rotate(4deg);
+  outline: 4px dotted var(--paper);
+  outline-offset: -2px; /* perforated edge */
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.35);
+}
+.letter-stamp::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(26, 18, 6, 0.45);
+}
+.letter-stamp span {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.letter-stamp small {
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.letter-form {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+.letter-form textarea,
+.letter-form input[type="text"],
+.letter-form input[type="email"] {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--paper-ink);
+  font: inherit;
+  font-size: 17px;
+  padding: 0 4px 0 var(--lp);
+  border-radius: 0;
+}
+.letter-form textarea {
+  resize: vertical;
+  min-height: calc(32px * 6);
+  line-height: 32px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(22, 19, 14, 0.14) 31px,
+    rgba(22, 19, 14, 0.14) 32px
+  );
+  background-attachment: local;
+}
+.letter-form textarea::placeholder {
+  color: var(--paper-ink-2);
+  opacity: 0.85;
+  font-style: italic;
+}
+.letter-from {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 12px;
+  padding-left: var(--lp);
+}
+.letter-form .letter-from input[name] {
+  padding: 8px 2px;
+  border-bottom: 1px solid rgba(22, 19, 14, 0.22);
+  font-size: 15px;
+  transition: border-color 0.2s;
+}
+.letter-form .letter-from input:focus {
+  border-color: #8a4f00;
+}
+.letter-form input::placeholder {
+  color: var(--paper-ink-2);
+  opacity: 0.8;
+}
+.letter-form textarea:focus-visible {
+  box-shadow: none;
+}
+.letter-paper:focus-within {
+  box-shadow:
+    0 0 0 2px rgba(245, 176, 65, 0.65),
+    0 30px 60px -24px rgba(0, 0, 0, 0.75);
+}
+.letter-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.letter-send {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 8px;
+  padding-left: var(--lp);
+}
+.letter-send .btn svg {
+  width: 16px;
+  height: 16px;
+  margin-left: -4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.letter-send .btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.letter-status {
+  margin: 0;
+  font-size: 14px;
+  color: var(--paper-ink-2);
+  min-height: 1em;
+}
+.letter-status.is-error {
+  color: #b42318;
+}
+.letter-status.is-ok {
+  color: #1f7a4d;
+}
+.letter-mail {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--paper-ink-2);
+  font-family: var(--mono);
+}
+.letter-mail:hover {
+  color: #8a4f00;
+}
+.letter-form.is-sent textarea {
+  animation: letterSent 1.2s var(--ease);
+}
+@keyframes letterSent {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  40% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 720px) {
+  .letter {
+    --lp: 20px;
+  }
+  .letter-paper {
+    padding: 22px 16px 20px;
+    background:
+      linear-gradient(
+        to right,
+        transparent 26px,
+        rgba(255, 107, 107, 0.28) 26px,
+        rgba(255, 107, 107, 0.28) 27.5px,
+        transparent 27.5px
+      ),
+      var(--paper);
+  }
+  .letter-from {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .letter-title {
+    padding-right: 64px;
+  }
+  .letter-stamp {
+    width: 48px;
+    height: 58px;
+    top: 14px;
+    right: 14px;
+  }
+  .letter-mail {
+    margin-left: 0;
+  }
+}

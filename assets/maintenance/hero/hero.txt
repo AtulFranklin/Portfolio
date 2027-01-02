@@ -9,4 +9,4 @@
 
 kicker: Open to SWE, fintech & trading internships
 title: Atul's Portfolio
-tagline: I’m a Computer Science master’s student at Stevens Institute of Technology and I trade stocks, intraday and F&O. I build trading tools, fintech apps and offline AI tools.
+tagline: I’m a Computer Science master’s student at Stevens Institute of Technology and I like to work with the technology behind financial instruments like stocks and options. I mainly build trading tools, fintech apps, AI workflows as well as automation and analysis tools.

@@ -1,0 +1,242 @@
+<div class="rt-inline rt-on">
+  <div class="rt-monitor">
+    <div class="rt-recess">
+      <!-- data-stage: off, power, boot, setup, desk, doc or games, css shows the layers of each -->
+      <div class="rt-screen" data-stage="doc">
+        <div class="rt-content">
+          <div class="rt-boot" aria-hidden="true"></div>
+
+          <div class="rt-desk">
+            <!-- menu bar -->
+            <div class="rt-menubar">
+              <span class="rt-mb-left" aria-hidden="true">
+                <svg class="rt-mb-lamp"><use href="assets/retro-icons.svg#lamp" /></svg>
+                <span class="rt-mb-item rt-mb-strong">Desk</span>
+                <span class="rt-mb-item">File</span>
+                <span class="rt-mb-item rt-mb-x">Edit</span>
+                <span class="rt-mb-item rt-mb-x">View</span>
+                <span class="rt-mb-item rt-mb-x">Window</span>
+              </span>
+              <span class="rt-mb-right">
+                <button type="button" class="rt-mb-item rt-mb-shut" data-action="shut-down">Shut down</button>
+                <span class="rt-clock" aria-hidden="true" data-nosnippet></span>
+              </span>
+            </div>
+
+            <!-- desktop icons -->
+            <div class="rt-icons">
+              <button type="button" class="rt-icon rt-icon-doc" data-action="open-doc" title="Click to open" aria-label="Open $doc_name">
+                <svg class="rt-icon-img" aria-hidden="true"><use href="assets/retro-icons.svg#doc" /></svg>
+                <span class="rt-icon-label">$doc_label</span>
+              </button>
+              <a class="rt-icon rt-icon-projects" href="#projects">
+                <svg class="rt-icon-img" aria-hidden="true"><use href="assets/retro-icons.svg#folder" /></svg>
+                <span class="rt-icon-label">Projects</span>
+              </a>
+              <a class="rt-icon rt-icon-resume" href="$resume" target="_blank" rel="noopener">
+                <svg class="rt-icon-img" aria-hidden="true"><use href="assets/retro-icons.svg#resume" /></svg>
+                <span class="rt-icon-label">Resume</span>
+              </a>
+              <a class="rt-icon" href="mailto:$email">
+                <svg class="rt-icon-img" aria-hidden="true"><use href="assets/retro-icons.svg#mail" /></svg>
+                <span class="rt-icon-label">Mail</span>
+              </a>
+              <button type="button" class="rt-icon rt-icon-games" data-action="open-games" title="Click to open" aria-label="Open Games">
+                <svg class="rt-icon-img" aria-hidden="true"><use href="assets/retro-icons.svg#games" /></svg>
+                <span class="rt-icon-label">Games</span>
+              </button>
+              <span class="rt-icon rt-icon-trash" aria-hidden="true">
+                <svg class="rt-icon-img"><use href="assets/retro-icons.svg#trash" /></svg>
+                <span class="rt-icon-label">Trash</span>
+              </span>
+            </div>
+            <p class="rt-desk-hint" aria-hidden="true">Click $doc_name to open it.</p>
+
+            <!-- setup dialog, shown while booting -->
+            <div class="rt-setup" aria-hidden="true">
+              <div class="rt-win rt-win-dialog">
+                <div class="rt-titlebar">
+                  <span class="rt-wbtns"></span>
+                  <span class="rt-title">Setup</span>
+                  <span class="rt-wbtn rt-closebox"><svg><use href="assets/retro-icons.svg#close" /></svg></span>
+                </div>
+                <div class="rt-setup-body">
+                  <svg class="rt-setup-icon"><use href="assets/retro-icons.svg#monitor" /></svg>
+                  <div class="rt-setup-text">
+                    <p class="rt-setup-h">Setting up ATUL-OS...</p>
+                    <p class="rt-setup-sub">Please wait while Setup copies Atul's work to your desk.</p>
+                    <div class="rt-progress">
+                      <div class="rt-progress-well">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                      </div>
+                      <span class="rt-progress-pct">0%</span>
+                    </div>
+                    <p class="rt-setup-file">Copying: <span>/portfolio</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- document window -->
+            <div class="rt-win rt-win-doc">
+              <div class="rt-titlebar">
+                <span class="rt-tb-pad" aria-hidden="true"></span>
+                <span class="rt-title">$doc_name</span>
+                <span class="rt-wbtns" aria-hidden="true">
+                  <span class="rt-wbtn rt-min"><i></i></span>
+                  <span class="rt-wbtn rt-max"><i></i></span>
+                </span>
+                <button type="button" class="rt-wbtn rt-closebox" data-action="close-doc" aria-label="Close document">
+                  <svg aria-hidden="true"><use href="assets/retro-icons.svg#close" /></svg>
+                </button>
+              </div>
+
+              <div class="rt-menus">
+                <div class="rt-filewrap">
+                  <button type="button" class="rt-menu rt-menu-btn" data-action="file-menu" aria-expanded="false"><u>F</u>ile</button>
+                  <div class="rt-dropdown" hidden>
+                    <a class="rt-mi" href="$resume" target="_blank" rel="noopener">Open resume (PDF)...</a>
+                    <a class="rt-mi" href="mailto:$email">Send as e-mail...</a>
+                    <span class="rt-msep" role="separator"></span>
+                    <button type="button" class="rt-mi rt-exit" data-action="close-doc">Exit</button>
+                  </div>
+                </div>
+                <span class="rt-menus-rest" aria-hidden="true">
+                  <span class="rt-menu"><u>E</u>dit</span>
+                  <span class="rt-menu"><u>V</u>iew</span>
+                  <span class="rt-menu"><u>I</u>nsert</span>
+                  <span class="rt-menu"><u>F</u>ormat</span>
+                  <span class="rt-menu"><u>T</u>ools</span>
+                  <span class="rt-menu"><u>H</u>elp</span>
+                </span>
+              </div>
+
+              <div class="rt-toolbar" aria-hidden="true">
+                <span class="rt-tgroup rt-tg-file">
+                  <span class="rt-tool"><svg><use href="assets/retro-icons.svg#new" /></svg></span>
+                  <span class="rt-tool"><svg><use href="assets/retro-icons.svg#open" /></svg></span>
+                  <span class="rt-tool"><svg><use href="assets/retro-icons.svg#save" /></svg></span>
+                  <span class="rt-tsep"></span>
+                  <span class="rt-tool"><svg><use href="assets/retro-icons.svg#print" /></svg></span>
+                  <span class="rt-tsep"></span>
+                </span>
+                <span class="rt-tgroup rt-tg-edit">
+                  <span class="rt-tool"><svg><use href="assets/retro-icons.svg#cut" /></svg></span>
+                  <span class="rt-tool"><svg><use href="assets/retro-icons.svg#copy" /></svg></span>
+                  <span class="rt-tool"><svg><use href="assets/retro-icons.svg#paste" /></svg></span>
+                  <span class="rt-tool"><svg><use href="assets/retro-icons.svg#undo" /></svg></span>
+                  <span class="rt-tsep"></span>
+                </span>
+                <span class="rt-select rt-font"><span>Times New Roman</span><i></i></span>
+                <span class="rt-select rt-size"><span>12</span><i></i></span>
+                <span class="rt-tsep"></span>
+                <span class="rt-tool rt-glyph rt-pressed"><b>B</b></span>
+                <span class="rt-tool rt-glyph"><i>I</i></span>
+                <span class="rt-tool rt-glyph"><u>U</u></span>
+                <span class="rt-tgroup rt-tg-align">
+                  <span class="rt-tsep"></span>
+                  <span class="rt-tool rt-pressed"><svg><use href="assets/retro-icons.svg#align-left" /></svg></span>
+                  <span class="rt-tool"><svg><use href="assets/retro-icons.svg#align-center" /></svg></span>
+                  <span class="rt-tool"><svg><use href="assets/retro-icons.svg#align-right" /></svg></span>
+                  <span class="rt-tool"><svg><use href="assets/retro-icons.svg#align-justify" /></svg></span>
+                </span>
+              </div>
+
+              <div class="rt-ruler" aria-hidden="true">
+                <div class="rt-ruler-scale">
+                  <span class="rt-ruler-text">
+                    <span class="rt-ruler-n" style="--i: 1">1</span>
+                    <span class="rt-ruler-n" style="--i: 2">2</span>
+                    <span class="rt-ruler-n" style="--i: 3">3</span>
+                    <span class="rt-ruler-n" style="--i: 4">4</span>
+                    <span class="rt-ruler-n" style="--i: 5">5</span>
+                    <span class="rt-ruler-n" style="--i: 6">6</span>
+                    <span class="rt-ruler-n" style="--i: 7">7</span>
+                    <span class="rt-ruler-n" style="--i: 8">8</span>
+                  </span>
+                  <span class="rt-ind rt-ind-l"></span>
+                  <span class="rt-ind rt-ind-r"></span>
+                </div>
+              </div>
+
+              <div class="rt-work" tabindex="0" role="region" aria-label="Document: $doc_name">
+                <article class="rt-page">
+                  <p class="rt-doc-date" data-nosnippet>$place<br /><span class="rt-today"></span></p>
+                  <h3 class="rt-doc-title">$title</h3>
+                  <p class="rt-doc-lead">$lead</p>
+                  $reasons
+                  $note
+                  <p class="rt-doc-p rt-doc-close">Thanks for reading. If any of this fits what your team needs, write to me at <a href="mailto:$email">$email</a>, or open <a href="$resume" target="_blank" rel="noopener">my resume (PDF)</a>.</p>
+                  <p class="rt-doc-sign">$name<span class="rt-caret" aria-hidden="true"></span></p>
+                </article>
+              </div>
+
+              <div class="rt-status" aria-hidden="true">
+                <span>Page 1 of 1</span>
+                <span>Ln 1</span>
+                <span>Col 1</span>
+                <span class="rt-st-words">$words words</span>
+                <span class="rt-st-ins">INS</span>
+              </div>
+            </div>
+
+            <!-- games window, filled by js/retro/games-window.js -->
+            <div class="rt-win rt-win-games" role="region" aria-label="Games">
+              <div class="rt-titlebar">
+                <span class="rt-tb-pad" aria-hidden="true"></span>
+                <span class="rt-title">Games</span>
+                <span class="rt-wbtns" aria-hidden="true">
+                  <span class="rt-wbtn rt-min"><i></i></span>
+                  <span class="rt-wbtn rt-max"><i></i></span>
+                </span>
+                <button type="button" class="rt-wbtn rt-closebox" data-action="close-games" aria-label="Close Games">
+                  <svg aria-hidden="true"><use href="assets/retro-icons.svg#close" /></svg>
+                </button>
+              </div>
+              <div class="rt-menus">
+                <button type="button" class="rt-menu rt-gm" data-action="select-game"><u>S</u>elect game</button>
+                <button type="button" class="rt-menu rt-gm rt-gm-new" data-action="start-game" hidden><u>N</u>ew game</button>
+                <button type="button" class="rt-menu rt-gm rt-gm-sound" data-action="toggle-sound"></button>
+                <span class="rt-menu" aria-hidden="true"><u>H</u>elp</span>
+              </div>
+              <div class="rt-gbody"></div>
+              <div class="rt-status rt-gstatus" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- power-on flash, glass and the buttons on top of the screen -->
+        <div class="rt-beam" aria-hidden="true"></div>
+        <div class="rt-glass" aria-hidden="true"></div>
+        <button type="button" class="rt-wake" data-action="power">
+          <span class="rt-wake-msg">Press the power button</span>
+          <span class="rt-sr">to switch the computer on</span>
+        </button>
+        <div class="rt-bootctl">
+          <button type="button" class="rt-btn rt-skip" data-action="skip">Skip <span aria-hidden="true">&gt;&gt;</span><span class="rt-sr"> the boot sequence</span></button>
+          <button type="button" class="rt-btn rt-off" data-action="shut-down">Power off</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rt-chin">
+      <span class="rt-badge" aria-hidden="true">ATUL-OS <em>2.6</em></span>
+      <span class="rt-vents" aria-hidden="true"></span>
+      <span class="rt-led" aria-hidden="true"></span>
+      <button type="button" class="rt-power" data-action="power" aria-label="Power button"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+
+  <p class="rt-sr rt-live" aria-live="polite"></p>
+  <div class="rt-inline-cta">
+    <button type="button" class="btn btn-secondary btn-sm" data-retro-open><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#expand" /></svg>Full screen</button>
+    <p class="rt-cta-note">Opens the same document on a 1990s workstation.</p>
+  </div>
+</div>
+
+<!-- full screen version, js/retro/fullscreen.js puts a copy of the monitor in it -->
+<dialog class="rt-dlg" aria-label="$title - retro computer">
+  <div class="rt-room"></div>
+  <p class="rt-sr rt-live" aria-live="polite"></p>
+</dialog>
